@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>アンケートボックス｜高校入試対策自習室</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #EEF2F7;
+        color: #222222;
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+          "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif;
+        -webkit-text-size-adjust: 100%;
+      }
+      .wrap {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 12px 12px calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      header {
+        background: #1B3A5C;
+        border-radius: 12px;
+        padding: 16px;
+        text-align: center;
+      }
+      header .school {
+        color: #FFFFFF;
+        font-size: 20px;
+        font-weight: bold;
+        line-height: 1.4;
+      }
+      header .box-name {
+        color: #C9D6E8;
+        font-size: 13px;
+        line-height: 1.5;
+        margin-top: 2px;
+      }
+      .card {
+        background: #FFFFFF;
+        border: 1px solid #D8E0EA;
+        border-radius: 16px;
+        padding: 20px;
+        margin-top: 14px;
+      }
+      .input-card { box-shadow: 0 2px 8px rgba(27, 58, 92, 0.08); }
+      .guide {
+        background: #FFF9EE;
+        border: 1px solid #F0DFBB;
+        border-left: 5px solid #F2A93B;
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 15px;
+        line-height: 1.7;
+      }
+      .guide .guide-main { font-weight: bold; color: #B97A12; }
+      .caution {
+        margin-top: 12px;
+        font-size: 13px;
+        color: #8A1F1F;
+        line-height: 1.6;
+      }
+      .field { margin-top: 18px; }
+      .field-label {
+        display: block;
+        font-size: 13px;
+        font-weight: bold;
+        color: #1B3A5C;
+        margin-bottom: 8px;
+      }
+      .type-list { display: flex; flex-wrap: wrap; gap: 8px; }
+      .type-pill { position: relative; }
+      .type-pill input {
+        position: absolute;
+        opacity: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        cursor: pointer;
+      }
+      .type-pill span {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 2px solid #C4D0DE;
+        background: #FFFFFF;
+        color: #1B3A5C;
+        font-size: 14px;
+        line-height: 1.3;
+      }
+      .type-pill input:checked + span {
+        background: #1B3A5C;
+        border-color: #1B3A5C;
+        color: #FFFFFF;
+        font-weight: bold;
+      }
+      .type-pill input:focus-visible + span {
+        outline: 3px solid #F2A93B;
+        outline-offset: 2px;
+      }
+      textarea, input[type="text"] {
+        width: 100%;
+        font-family: inherit;
+        font-size: 16px;
+        padding: 14px;
+        border: 1px solid #C4D0DE;
+        border-radius: 10px;
+        color: #222222;
+        background: #FFFFFF;
+      }
+      textarea { min-height: 150px; line-height: 1.7; resize: vertical; }
+      input[type="text"] { min-height: 52px; }
+      textarea::placeholder, input[type="text"]::placeholder { color: #9AA8B8; }
+      textarea:focus, input[type="text"]:focus {
+        outline: 2px solid #2563A8;
+        outline-offset: 1px;
+        border-color: #2563A8;
+      }
+      .char-count {
+        margin-top: 4px;
+        font-size: 12px;
+        color: #8A97A8;
+        text-align: right;
+      }
+      .error {
+        display: none;
+        margin-top: 20px;
+        margin-bottom: 14px;
+        background: #FDECEC;
+        border: 1px solid #E8A8A8;
+        border-radius: 10px;
+        padding: 12px;
+        color: #8A1F1F;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: center;
+        line-height: 1.6;
+      }
+      .error.show { display: block; }
+      .submit-btn {
+        display: block;
+        width: 100%;
+        min-height: 52px;
+        margin-top: 20px;
+        background: #2563A8;
+        color: #FFFFFF;
+        font-family: inherit;
+        font-size: 17px;
+        font-weight: bold;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .error.show + .submit-btn { margin-top: 0; }
+      .submit-btn:disabled { opacity: 0.6; cursor: default; }
+      .submit-note {
+        margin-top: 12px;
+        font-size: 12px;
+        color: #6B7A8D;
+        text-align: center;
+        line-height: 1.6;
+      }
+      .done { display: none; text-align: center; padding: 12px 0 4px; }
+      .done.show { display: block; }
+      .done h2 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: bold;
+        color: #1B3A5C;
+        line-height: 1.5;
+      }
+      .done p { margin: 14px 0 0; font-size: 15px; line-height: 1.7; }
+      .again-btn {
+        margin-top: 22px;
+        min-height: 48px;
+        padding: 12px 20px;
+        background: #FFFFFF;
+        border: 2px solid #2563A8;
+        border-radius: 10px;
+        color: #1B3A5C;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .qa-card h2 {
+        margin: 0;
+        padding-bottom: 8px;
+        font-size: 19px;
+        font-weight: bold;
+        color: #1B3A5C;
+        border-bottom: 3px solid #2563A8;
+        line-height: 1.5;
+      }
+      .qa-desc {
+        margin: 12px 0 0;
+        font-size: 13px;
+        color: #6B7A8D;
+        line-height: 1.6;
+      }
+      .qa-list { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+      .qa-item {
+        background: #F2F6FB;
+        border: 1px solid #D8E0EA;
+        border-radius: 12px;
+        padding: 14px;
+      }
+      .qa-meta { font-size: 12px; color: #6B7A8D; line-height: 1.6; }
+      .qa-q {
+        margin-top: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        color: #1B3A5C;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .qa-a {
+        margin-top: 8px;
+        font-size: 15px;
+        color: #333333;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .qa-status {
+        font-size: 15px;
+        color: #6B7A8D;
+        text-align: center;
+        line-height: 1.7;
+        padding: 12px 0 4px;
+      }
+      .more-btn {
+        display: none;
+        width: 100%;
+        min-height: 48px;
+        margin-top: 12px;
+        background: #FFFFFF;
+        border: 2px solid #2563A8;
+        border-radius: 10px;
+        color: #1B3A5C;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .more-btn.show { display: block; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="school">高校入試対策自習室</div>
+        <div class="box-name">アンケートボックス</div>
+      </header>
+
+      <section class="card input-card">
+        <form id="form" novalidate>
+          <div class="guide">
+            <div class="guide-main">管理人に伝えたいこと、頼みたいこと、何でも書いてOK</div>
+            <div>こんな問題が欲しい、実施して欲しいこと、要望もここへどうぞ。名前は書かなくても大丈夫です。</div>
+          </div>
+          <p class="caution">質問は、名前を出さずに『みんなの質問と回答』に公開される場合があります。個人が特定できる内容や、他の人の名前・連絡先は書かないでください。</p>
+
+          <div class="field">
+            <span class="field-label" id="type-label">種類（近いものを1つ選んでください）</span>
+            <div class="type-list" role="radiogroup" aria-labelledby="type-label">
+              <label class="type-pill"><input type="radio" name="type" value="なんでも" checked /><span>なんでも</span></label>
+              <label class="type-pill"><input type="radio" name="type" value="伝えたいこと" /><span>伝えたいこと</span></label>
+              <label class="type-pill"><input type="radio" name="type" value="頼みたいこと" /><span>頼みたいこと</span></label>
+              <label class="type-pill"><input type="radio" name="type" value="こんな問題が欲しい" /><span>こんな問題が欲しい</span></label>
+              <label class="type-pill"><input type="radio" name="type" value="実施してほしい" /><span>実施してほしい</span></label>
+              <label class="type-pill"><input type="radio" name="type" value="要望・改善" /><span>要望・改善</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="content">内容</label>
+            <textarea id="content" maxlength="1000" placeholder="例：数学の大問3みたいな問題をもっと出してほしいです&#10;例：実施日を土曜の夜にしてほしいです"></textarea>
+            <div class="char-count"><span id="char-count">0</span> / 1000文字</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="name">名前（書かなくてもOK）</label>
+            <input type="text" id="name" maxlength="30" placeholder="名前（書かなくてもOK）" autocomplete="off" />
+          </div>
+
+          <div class="error" id="error" role="alert"></div>
+          <button type="submit" class="submit-btn" id="submit-btn">送る</button>
+          <p class="submit-note">質問は、名前を出さずに公開される場合があります。個人が特定できる内容は書かないでください。</p>
+        </form>
+
+        <div class="done" id="done">
+          <h2>ありがとうございました</h2>
+          <p>受け付けました。内容は管理人が確認します。</p>
+          <button type="button" class="again-btn" id="again-btn">もう1件書く</button>
+        </div>
+      </section>
+
+      <section class="card qa-card">
+        <h2>みんなの質問と回答</h2>
+        <p class="qa-desc">管理人が選んだ質問だけを公開しています。名前は出しません。</p>
+        <div class="qa-list" id="qa-list">
+          <div class="qa-status" id="qa-status">読み込み中…</div>
+        </div>
+        <button type="button" class="more-btn" id="more-btn">もっと見る</button>
+      </section>
+    </div>
+
+    <script>
+      var FORM_ACTION =
+        "https://docs.google.com/forms/d/e/1FAIpQLScJBMv3_eoaeMZsntzlNA4p1nS7ZoFGy0miIPLyrR4qH-EfZg/formResponse";
+      var ENTRY_TYPE = "entry.602423994";
+      var ENTRY_CONTENT = "entry.380154392";
+      var ENTRY_NAME = "entry.1294470164";
+      var QA_URL =
+        "https://docs.google.com/spreadsheets/d/1lqTPH_OsRxZv_Ww_XSX3yKMjkMu6_tXZfCuwpISQHZQ/gviz/tq?tqx=out:json&sheet=%E5%85%AC%E9%96%8BQ%26A";
+
+      var form = document.getElementById("form");
+      var contentEl = document.getElementById("content");
+      var nameEl = document.getElementById("name");
+      var countEl = document.getElementById("char-count");
+      var errorEl = document.getElementById("error");
+      var submitBtn = document.getElementById("submit-btn");
+      var doneEl = document.getElementById("done");
+
+      contentEl.addEventListener("input", function () {
+        countEl.textContent = String(contentEl.value.length);
+      });
+
+      function showError(message) {
+        errorEl.textContent = message;
+        errorEl.classList.add("show");
+      }
+      function hideError() {
+        errorEl.textContent = "";
+        errorEl.classList.remove("show");
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var content = contentEl.value.trim();
+        if (!content) {
+          showError("内容を書いてください。");
+          contentEl.focus();
+          return;
+        }
+        hideError();
+        var typeEl = form.querySelector('input[name="type"]:checked');
+        var params = new URLSearchParams();
+        params.append(ENTRY_TYPE, typeEl ? typeEl.value : "なんでも");
+        params.append(ENTRY_CONTENT, contentEl.value);
+        params.append(ENTRY_NAME, nameEl.value);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "送信中…";
+
+        fetch(FORM_ACTION, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString(),
+        })
+          .then(function () {
+            form.style.display = "none";
+            doneEl.classList.add("show");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          })
+          .catch(function () {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "送る";
+            showError("送信できませんでした。通信環境を確認して、もう一度お試しください。");
+          });
+      });
+
+      document.getElementById("again-btn").addEventListener("click", function () {
+        contentEl.value = "";
+        countEl.textContent = "0";
+        hideError();
+        submitBtn.disabled = false;
+        submitBtn.textContent = "送る";
+        doneEl.classList.remove("show");
+        form.style.display = "";
+        contentEl.focus();
+      });
+
+      // ---- みんなの質問と回答 ----
+      var qaList = document.getElementById("qa-list");
+      var moreBtn = document.getElementById("more-btn");
+      var qaItems = [];
+      var qaShown = 0;
+      var PAGE_SIZE = 10;
+
+      function cellText(cell) {
+        if (!cell) return "";
+        var v = cell.v;
+        if (v === null || v === undefined) return cell.f ? String(cell.f) : "";
+        if (typeof v === "string" && v.indexOf("Date(") === 0) {
+          return cell.f ? String(cell.f) : "";
+        }
+        return String(v);
+      }
+
+      function renderQa() {
+        qaList.innerHTML = "";
+        if (qaItems.length === 0) {
+          var empty = document.createElement("div");
+          empty.className = "qa-status";
+          empty.textContent = "まだ公開された質問はありません。";
+          qaList.appendChild(empty);
+          moreBtn.classList.remove("show");
+          return;
+        }
+        var end = Math.min(qaShown, qaItems.length);
+        for (var i = 0; i < end; i++) {
+          var item = qaItems[i];
+          var box = document.createElement("article");
+          box.className = "qa-item";
+
+          var metaParts = [];
+          if (item.type) metaParts.push(item.type);
+          if (item.date) metaParts.push(item.date);
+          if (metaParts.length > 0) {
+            var meta = document.createElement("div");
+            meta.className = "qa-meta";
+            meta.textContent = metaParts.join(" ・ ");
+            box.appendChild(meta);
+          }
+
+          var q = document.createElement("div");
+          q.className = "qa-q";
+          q.textContent = "Q. " + item.question;
+          box.appendChild(q);
+
+          var a = document.createElement("div");
+          a.className = "qa-a";
+          a.textContent = "A. " + item.answer;
+          box.appendChild(a);
+
+          qaList.appendChild(box);
+        }
+        if (qaShown < qaItems.length) {
+          moreBtn.classList.add("show");
+        } else {
+          moreBtn.classList.remove("show");
+        }
+      }
+
+      moreBtn.addEventListener("click", function () {
+        qaShown += PAGE_SIZE;
+        renderQa();
+      });
+
+      fetch(QA_URL)
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.text();
+        })
+        .then(function (text) {
+          var start = text.indexOf("{");
+          var end = text.lastIndexOf("}");
+          if (start < 0 || end < 0) throw new Error("parse");
+          var data = JSON.parse(text.slice(start, end + 1));
+          var rows = (data.table && data.table.rows) || [];
+          qaItems = rows
+            .slice(1) // 見出し行を除く
+            .map(function (row) {
+              var c = row.c || [];
+              return {
+                type: cellText(c[0]).trim(),
+                question: cellText(c[1]).trim(),
+                answer: cellText(c[2]).trim(),
+                date: cellText(c[3]).trim(),
+              };
+            })
+            .filter(function (item) {
+              return item.question !== "" && item.answer !== "";
+            })
+            .reverse(); // 新しい行を上に
+          qaShown = PAGE_SIZE;
+          renderQa();
+        })
+        .catch(function () {
+          qaList.innerHTML = "";
+          var status = document.createElement("div");
+          status.className = "qa-status";
+          status.textContent = "質問と回答を読み込めませんでした。";
+          qaList.appendChild(status);
+          moreBtn.classList.remove("show");
+        });
+    </script>
+  </body>
+</html>
