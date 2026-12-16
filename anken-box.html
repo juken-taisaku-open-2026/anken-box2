@@ -280,6 +280,16 @@
           </div>
 
           <div class="field">
+            <span class="field-label" id="recipient-label">誰に質問しますか？</span>
+            <div class="type-list" role="radiogroup" aria-labelledby="recipient-label">
+              <label class="type-pill"><input type="radio" name="recipient" value="管理人" /><span>管理人</span></label>
+              <label class="type-pill"><input type="radio" name="recipient" value="高校生" /><span>高校生</span></label>
+              <label class="type-pill"><input type="radio" name="recipient" value="問題作成者" /><span>問題作成者</span></label>
+              <label class="type-pill"><input type="radio" name="recipient" value="誰でも" checked /><span>誰でも</span></label>
+            </div>
+          </div>
+
+          <div class="field">
             <label class="field-label" for="content">内容</label>
             <textarea id="content" maxlength="1000" placeholder="例：数学の大問3みたいな問題をもっと出してほしいです&#10;例：実施日を土曜の夜にしてほしいです"></textarea>
             <div class="char-count"><span id="char-count">0</span> / 1000文字</div>
@@ -316,6 +326,7 @@
       var FORM_ACTION =
         "https://docs.google.com/forms/d/e/1FAIpQLScJBMv3_eoaeMZsntzlNA4p1nS7ZoFGy0miIPLyrR4qH-EfZg/formResponse";
       var ENTRY_TYPE = "entry.602423994";
+        var ENTRY_RECIPIENT = "entry.1445365613";
       var ENTRY_CONTENT = "entry.380154392";
       var ENTRY_NAME = "entry.1294470164";
       var QA_URL =
@@ -352,8 +363,10 @@
         }
         hideError();
         var typeEl = form.querySelector('input[name="type"]:checked');
+          var recipientEl = form.querySelector('input[name="recipient"]:checked');
         var params = new URLSearchParams();
         params.append(ENTRY_TYPE, typeEl ? typeEl.value : "なんでも");
+          params.append(ENTRY_RECIPIENT, recipientEl ? recipientEl.value : "誰でも");
         params.append(ENTRY_CONTENT, contentEl.value);
         params.append(ENTRY_NAME, nameEl.value);
 
@@ -424,6 +437,7 @@
 
           var metaParts = [];
           if (item.type) metaParts.push(item.type);
+          if (item.recipient) metaParts.push(item.recipient + "へ");
           if (item.date) metaParts.push(item.date);
           if (metaParts.length > 0) {
             var meta = document.createElement("div");
@@ -476,6 +490,7 @@
                 question: cellText(c[1]).trim(),
                 answer: cellText(c[2]).trim(),
                 date: cellText(c[3]).trim(),
+              recipient: cellText(c[4]).trim(),
               };
             })
             .filter(function (item) {
