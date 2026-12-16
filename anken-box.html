@@ -1,4 +1,4 @@
-<!doctype html>
+!doctype html>
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
@@ -439,7 +439,7 @@
 
           var a = document.createElement("div");
           a.className = "qa-a";
-          a.textContent = "A. " + item.answer;
+          a.textContent = item.answer ? "A. " + item.answer : "A. 回答は準備中です";
           box.appendChild(a);
 
           qaList.appendChild(box);
@@ -479,7 +479,7 @@
               };
             })
             .filter(function (item) {
-              return item.question !== "" && item.answer !== "";
+              return item.question !== "";
             })
             .reverse(); // 新しい行を上に
           qaShown = PAGE_SIZE;
