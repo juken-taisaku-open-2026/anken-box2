@@ -231,22 +231,22 @@
       .like-btn {
         display: inline-flex;
         align-items: center;
-        min-height: 40px;
+        min-height: 32px;
         margin-top: 12px;
-        padding: 8px 16px;
+        padding:4px 12px;
         background: #FFFFFF;
-        border: 1px solid #B9CDE3;
+        border: 1px solid #D8E0EA;
         border-radius: 999px;
-        color: #1B3A5C;
+        color: #5B7186;
         font-family: inherit;
-        font-size: 14px;
+        font-size: 13px;
         cursor: pointer;
       }
       .like-btn.liked {
-        background: #DCE9F5;
-        border-color: #2563A8;
+        background: #EEF3F8;
+        border-color: #D8E0EA;
         color: #1B3A5C;
-        font-weight: bold;
+        font-weight: normal;
         opacity: 1;
         cursor: default;
       }
@@ -336,7 +336,7 @@
 
       <section class="card qa-card">
         <h2>みんなの質問と回答</h2>
-        <p class="qa-desc">管理人が選んだ質問だけを公開しています。名前は出しません。</p>
+        <p class="qa-desc">送られた質問を公開しています。名前は出しません。</p>
         <div class="qa-list" id="qa-list">
           <div class="qa-status" id="qa-status">読み込み中…</div>
         </div>
@@ -454,7 +454,7 @@
         btn.type = "button";
         btn.className = "like-btn";
         function updateLabel() {
-          btn.textContent = "👍 参考になった " + count;
+          btn.textContent = "参考になった " + count;
         }
         updateLabel();
         var liked = false;
